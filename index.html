@@ -57,8 +57,6 @@
       border-radius: 3px; overflow: hidden;
       border: 1px solid var(--rule);
       margin-bottom: 1.1rem;
-      cursor: pointer;
-      transition: opacity 0.3s;
       user-select: none;
     }
     .sb-photo img {
@@ -297,7 +295,7 @@
 
   <!-- ── 사이드바 ── -->
   <aside class="sidebar">
-    <div class="sb-photo" id="photoFrame">
+    <div class="sb-photo">
       <img src="images/profile.jpg" alt="Mingi Jung"
            onerror="this.parentElement.innerHTML='<div class=\'sb-photo-ph\'><div class=\'sb-photo-ph-icon\'>🪪</div><span class=\'sb-photo-ph-label\'>Photo</span></div>'">
     </div>
@@ -348,7 +346,9 @@
         of Science and Technology). My primary interest lies in the discovery and analysis of
         security vulnerabilities in web and browser systems. Recently, I have been focusing on
         discovering vulnerabilities using AI, as well as on the security issues that arise
-        from integrating AI into the web and browsers.
+        from integrating AI into the web and browsers. I also run a personal blog at
+        <a href="https://grapeblog.com/" target="_blank">grapeblog.com</a>, where I write about
+        my work.
       </p>
     </section>
 
@@ -621,6 +621,10 @@
         <span class="ck">GitHub</span>
         <span><a href="https://github.com/mingijunggrape" target="_blank">github.com/mingijunggrape</a></span>
       </div>
+      <div class="contact-row">
+        <span class="ck">Blog</span>
+        <span><a href="https://grapeblog.com/" target="_blank">grapeblog.com</a></span>
+      </div>
     </section>
 
     <footer>
@@ -671,32 +675,6 @@
     btn.addEventListener('click', () => applyBugFilter(btn.dataset.bg));
   });
 
-  // ── Easter egg: 사진 5번 빠르게 클릭 → blog.html ──
-  (function () {
-    const frame = document.getElementById('photoFrame');
-    const TOTAL = 5;
-    const WINDOW_MS = 800;
-    let count = 0;
-    let timer = null;
-
-    function reset() { count = 0; }
-
-    frame.addEventListener('click', () => {
-      clearTimeout(timer);
-      count++;
-      if (count >= TOTAL) {
-        frame.style.opacity = '0';
-        setTimeout(() => { window.location.href = 'blog.html'; }, 300);
-        return;
-      }
-      timer = setTimeout(reset, WINDOW_MS);
-    });
-
-    window.addEventListener('pageshow', () => {
-      frame.style.opacity = '1';
-      reset();
-    });
-  })();
 </script>
 
 </body>
